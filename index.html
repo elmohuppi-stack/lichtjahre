@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#03050b" />
+    <title>Lichtjahre</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+    <div id="meta"></div>
+
+    <aside id="side">
+      <section id="info" class="sheet hidden" aria-live="polite">
+        <button id="close" type="button" aria-label="Schließen">×</button>
+        <p class="kicker" id="iSub"></p>
+        <h2 id="iName"></h2>
+        <dl id="iList"></dl>
+      </section>
+    <section id="sky-panel" class="panel">
+      <div class="grab"></div>
+      <h3>Heute sichtbar</h3>
+      <ul id="planets"></ul>
+      <label class="row">
+        <span>Himmel: <b id="limitLabel"></b></span>
+        <input id="limit" type="range" min="0" max="100" value="62" />
+      </label>
+      <p id="count" class="muted"></p>
+      <label class="row check"><input id="lines" type="checkbox" checked /> Sternbildlinien</label>
+      <p class="hint">Ziehen dreht den Blick. Antippen zeigt einen Stern.</p>
+      <button id="locate" type="button">Mein Standort</button>
+    </section>
+
+    <section id="story-panel" class="panel hidden">
+      <p class="kicker">Orion zerfällt</p>
+      <h2 id="storyTitle"></h2>
+      <p id="storyText"></p>
+      <button id="storyBtn" type="button"></button>
+    </section>
+
+    </aside>
+
+    <nav id="tabs">
+      <button data-tab="sky" class="on" type="button">Himmel</button>
+      <button data-tab="story" type="button">Geschichte</button>
+    </nav>
+    <div id="err" class="hidden"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
