@@ -28,7 +28,8 @@ export interface SkyData {
 export const LY_PER_PC = 3.26156;
 
 export async function loadSky(): Promise<SkyData> {
-  const res = await fetch('/data/stars.json');
+  // Relativ laden, damit die App auch unter einem Unterpfad (apps/lichtjahre/) läuft
+  const res = await fetch('data/stars.json');
   if (!res.ok) throw new Error('stars.json fehlt, bitte erst npm run data ausführen');
   return (await res.json()) as SkyData;
 }
